@@ -19,16 +19,19 @@ This repository contains the portable GNS3 project file and extracted configurat
 ├── gns3_project/
 │   └── CP2.gns3project
 └── source_code_and_configs/
-    ├── switch_port_mappings.txt       # Built-in GNS3 switch VLAN/trunk port mappings
-    ├── Router-1/
-    │   ├── mab-auth.sh                # Automated MAB script (/usr/local/bin/mab-auth.sh)
-    │   └── iptables_rules.txt         # Saved firewall rules (/etc/iptables.rules)
+    ├── Corporate-PC-1/
+    │   └── wpa_supplicant.conf        # 802.1X client config (/etc/wpa_supplicant.conf)
     ├── FreeRADIUS-1-1/
     │   ├── authorize                  # User & IoT MAC entries (/etc/raddb/mods-config/files/authorize)
     │   ├── clients.conf               # Active RADIUS client lines (/etc/raddb/clients.conf)
     │   └── eap.conf                   # EAP module configuration (/etc/raddb/mods-available/eap)
-    └── Corporate-PC-1/
-        └── wpa_supplicant.conf        # 802.1X client config (/etc/wpa_supplicant.conf)
+    ├── Router-1/
+    │   ├── hostapd.conf               # 802.1X authenticator config
+    │   ├── interfaces_and_routes.txt  # Router-1 IP interfaces and routing table
+    │   ├── iptables_rules.txt         # Saved firewall rules (/etc/iptables.rules)
+    │   └── mab-auth.sh                # Automated MAB script (/usr/local/bin/mab-auth.sh)
+    └── Switches/
+        └── switch_port_mappings.txt   # Built-in GNS3 switch VLAN/trunk port mappings
 ```
 
 ## Network Topology & Switch Summary
@@ -39,7 +42,7 @@ This repository contains the portable GNS3 project file and extracted configurat
 | IoT VLAN 10 | `192.168.10.0/24` | `Router-1` `eth2.10` (`192.168.10.1/24`), `IoT_Switch` (`e0` `IoT-Camera-1` / `192.168.10.10`, `e1` `IoT-Sensor-1`, `e3` `Rogue-IoT` as VLAN 10 access; `e2` `dot1q` trunk to `Router-1` `eth2`) |
 | Corporate VLAN 20 | `192.168.20.0/24` | `Coorperate_SW` (`e0–e2` `Corporate-PC-1` / `192.168.20.10`, `Corporate-PC-2`, `Corporate-PC-3` as VLAN 20 access; `e3` `dot1q` trunk to `Router-1` `eth1`) |
 
-- `Coorperate_SW` in the `CP2.gns3project` canvas corresponds to `Corporate_SW` in the written report. Full port-by-port tables are documented in `source_code_and_configs/switch_port_mappings.txt`.
+- `Coorperate_SW` in the `CP2.gns3project` canvas corresponds to `Corporate_SW` in the written report. Full port-by-port tables are documented in `source_code_and_configs/Switches/switch_port_mappings.txt`.
 - `NAT1` is present on the canvas but disconnected and inactive during evaluation.
 
 ## Restoring Firewall Rules After Container Restart
@@ -56,6 +59,6 @@ Expected `FORWARD` chain policy: `DROP`, with `ESTABLISHED,RELATED` accepted fir
 ## Notes on Excluded Files and Credentials
 
 - **GNS3 VM Image:** The full GNS3 VM disk image is excluded due to file size. To import `gns3_project/CP2.gns3project`, use a standard GNS3 Desktop + GNS3 VM installation from the official GNS3 release.
-- **Credentials:** Any RADIUS shared secrets or test-account credentials inside `clients.conf`, `authorize`, and `wpa_supplicant.conf` are isolated local GNS3 lab values only.
-- **Written Deliverables:** The final Capstone 2 report and logbook are submitted separately via eLearn.
 - **Packet Captures & Evidence:** Wireshark capture screenshots and benchmark figures are embedded directly within the submitted Capstone 2 report; raw `.pcap`/`.pcapng` files are not included in this repository.
+- **Credentials:** Any RADIUS shared secrets or test-account credentials inside `clients.conf`, `authorize`, `hostapd.conf`, and `wpa_supplicant.conf` are isolated local GNS3 lab values only.
+- **Written Deliverables:** The final Capstone 2 report and logbook are submitted separately via eLearn.
