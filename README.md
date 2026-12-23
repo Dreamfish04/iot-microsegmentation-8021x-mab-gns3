@@ -58,3 +58,4 @@ Expected `FORWARD` chain policy: `DROP`, with `ESTABLISHED,RELATED` accepted fir
 - **GNS3 VM Image:** The full GNS3 VM disk image is excluded due to file size. To import `gns3_project/CP2.gns3project`, use a standard GNS3 Desktop + GNS3 VM installation from the official GNS3 release.
 - **Credentials:** Any RADIUS shared secrets or test-account credentials inside `clients.conf`, `authorize`, and `wpa_supplicant.conf` are isolated local GNS3 lab values only.
 - **Written Deliverables:** The final Capstone 2 report and logbook are submitted separately via eLearn.
+- **Packet Captures & Evidence:** Wireshark capture screenshots and benchmark figures are embedded directly within the submitted Capstone 2 report; raw `.pcap`/`.pcapng` files are not included in this repository.
