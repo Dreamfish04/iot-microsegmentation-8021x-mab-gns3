@@ -1,0 +1,9 @@
+/etc/hostapd
+/etc/hostapd/hostapd.eap_user
+/etc/hostapd/hostapd.sim_db
+/etc/hostapd/hostapd.wpa_psk
+/etc/hostapd/hostapd.deny
+/etc/hostapd/hostapd.conf
+/etc/hostapd/hostapd.accept
+/etc/hostapd/hostapd.radius_clients
+/etc/hostapd-wired.conf

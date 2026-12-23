@@ -1,0 +1,37 @@
+================================================================
+PRJ3223 Capstone 2 - GNS3 Built-In Switch Port & VLAN Mappings
+================================================================
+Note: Built-in GNS3 Ethernet switches have no console (Console type: none).
+Default QinQ EtherType dropdown setting shown in both dialogs: 0x8100.
+
+----------------------------------------------------------------
+Switch: Coorperate_SW  (referred to as "Corporate_SW" in report)
+----------------------------------------------------------------
+Port | VLAN | Type   | Connected Node (Interface)
+-----+------+--------+------------------------------------------
+e0   | 20   | access | Corporate PC (eth0)*
+e1   | 20   | access | Corporate PC (eth0)*
+e2   | 20   | access | Corporate PC (eth0)*
+e3   | 1    | dot1q  | Router-1 (eth1)
+e4   | 1    | access | Unused
+e5   | 1    | access | Unused
+e6   | 1    | access | Unused
+e7   | 1    | --     | Unused (Type clipped by scrollbar)
+
+* Ports e0-e2 connect to Corporate-PC-1, Corporate-PC-2, and Corporate-PC-3
+  (all on eth0). Their individual labels overlap on the GNS3 canvas, and all
+  three ports share the exact same VLAN 20 access configuration.
+
+----------------------------------------------------------------
+Switch: IoT_Switch
+----------------------------------------------------------------
+Port | VLAN | Type   | Connected Node (Interface)
+-----+------+--------+------------------------------------------
+e0   | 10   | access | IoT-Camera-1 (eth0)
+e1   | 10   | access | IoT-Sensor-1 (eth0)
+e2   | 1    | dot1q  | Router-1 (eth2)
+e3   | 10   | access | Rogue-IoT (eth0)
+e4   | 1    | access | Unused
+e5   | 1    | access | Unused
+e6   | 1    | access | Unused
+e7   | 1    | --     | Unused (Type clipped by scrollbar)

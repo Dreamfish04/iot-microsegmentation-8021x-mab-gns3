@@ -1,0 +1,28 @@
+ITManager Cleartext-Password := "Coffeesoda666"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "20"
+
+024238e36800 Cleartext-Password := "024238e36800"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "10"
+
+<024209fc1e00> Cleartext-Password := "<024209fc1e00>"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "10"
+
+StaffUser1 Cleartext-Password := "StaffPass123"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "20"
+
+StaffUser2 Cleartext-Password := "StaffPass123"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "20"
+024209fc1e00 Cleartext-Password := "024209fc1e00"
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-Id = "10"

@@ -1,0 +1,25 @@
+client localhost {
+        ipaddr = 127.0.0.1
+        proto = *
+        secret = testing123
+        nas_type         = other        # localhost isn't usually a NAS...
+        limit {
+                max_connections = 16
+                lifetime = 0
+                idle_timeout = 30
+        }
+}
+client localhost_ipv6 {
+        ipv6addr        = ::1
+        secret          = testing123
+}
+client internal_network {
+    ipaddr = 192.168.0.0/16
+    secret = radiussecret123
+    require_message_authenticator = true
+}
+client router1 {
+    ipaddr = 10.0.0.0/24
+    secret = radiussecret123
+    require_message_authenticator = true
+}
